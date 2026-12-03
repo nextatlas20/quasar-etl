@@ -2,7 +2,14 @@
 
 import argparse
 
+from quasar.compat import deprecated
 
+
+@deprecated(
+    symbol="quasar.cli.run_pipeline",
+    replacement="quasar.cli.execute",
+    remove_in="3.1",
+)
 def run_pipeline(config_path):
     """Load a YAML pipeline definition and execute it."""
     import yaml
