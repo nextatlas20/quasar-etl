@@ -22,22 +22,19 @@ def rolling_sum(rows, field, window):
     return out
 
 
-@deprecated(
-    symbol="quasar.transform.aggregate.group_sum",
-    replacement="quasar.transform.aggregate.sum_by",
-    remove_in="3.0",
-)
-def group_sum(rows, key_field, value_field):
-    """Sum ``value_field`` grouped by ``key_field``."""
-    totals = defaultdict(float)
-    for row in rows:
-        totals[row[key_field]] += row[value_field]
-    return dict(totals)
-
-
 def sum_by(rows, key_field, value_field):
     """Sum ``value_field`` grouped by ``key_field``."""
     totals = defaultdict(float)
     for row in rows:
         totals[row[key_field]] += row[value_field]
     return dict(totals)
+
+
+@deprecated(
+    symbol="quasar.transform.aggregate._sum_legacy",
+    replacement="quasar.transform.aggregate.sum_by",
+    remove_in="3.1",
+)
+def _sum_legacy(rows, key_field, value_field):
+    """Internal helper retained for unmigrated call sites."""
+    return sum_by(rows, key_field, value_field)

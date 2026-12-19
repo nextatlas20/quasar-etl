@@ -1,7 +1,6 @@
 """Batch oriented readers."""
 
 import csv
-import json
 
 from quasar.compat import deprecated
 
@@ -22,22 +21,18 @@ def read_batch(path, batch_size=1000):
 
 
 @deprecated(
-    symbol="quasar.io.readers.read_jsonl",
-    replacement="quasar.io.jsonl.read_jsonl",
-    remove_in="3.0",
-)
-def read_jsonl(path):
-    """Read newline-delimited JSON records."""
-    with open(path, encoding="utf-8") as handle:
-        return [json.loads(line) for line in handle if line.strip()]
-
-
-@deprecated(
     symbol="quasar.io.readers.load_parquet",
-    replacement="quasar.io.readers.read_table",
+    replacement="quasar.io.readers.read_parquet",
     remove_in="3.0",
 )
 def load_parquet(path, columns=None):
+    """Load a parquet file through the optional pyarrow dependency."""
+    import pyarrow.parquet as pq
+
+    return pq.read_table(path, columns=columns).to_pylist()
+
+
+def read_parquet(path, columns=None):
     """Load a parquet file through the optional pyarrow dependency."""
     import pyarrow.parquet as pq
 
