@@ -8,13 +8,14 @@ after which it is deleted without further notice.
 
 | Symbol | File | Replacement | Remove In |
 | --- | --- | --- | --- |
-| `quasar.connectors.postgres.PGConnection` | `quasar/connectors/postgres.py` | `quasar.connectors.postgres.PostgresConnector` | `3.0` |
-| `quasar.io.readers.load_parquet` | `quasar/io/readers.py` | `quasar.io.readers.read_table` | `3.0` |
-| `quasar.io.readers.read_batch` | `quasar/io/readers.py` | `quasar.io.streaming.read_chunks` | `3.0` |
-| `quasar.io.readers.read_jsonl` | `quasar/io/readers.py` | `quasar.io.jsonl.read_jsonl` | `3.0` |
-| `quasar.io.writers.write_batch` | `quasar/io/writers.py` | `quasar.io.streaming.write_stream` | `3.1` |
-| `quasar.transform.aggregate.group_sum` | `quasar/transform/aggregate.py` | `quasar.transform.aggregate.sum_by` | `3.0` |
-| `quasar.transform.aggregate.rolling_sum` | `quasar/transform/aggregate.py` | `quasar.transform.window.rolling_window_sum` | `3.0` |
+| `quasar.cli.run_pipeline` | `quasar/cli.py` | `quasar.cli.execute` | 3.1 |
+| `quasar.connectors.postgres.PGConnection` | `quasar/connectors/postgres.py` | `quasar.connectors.postgres.PostgresConnector` | 3.0 |
+| `quasar.io.readers.load_parquet` | `quasar/io/readers.py` | `quasar.io.readers.read_parquet` | 3.0 |
+| `quasar.io.readers.read_batch` | `quasar/io/readers.py` | `quasar.io.streaming.read_chunks` | 3.0 |
+| `quasar.io.streaming.read_all` | `quasar/io/streaming.py` | `quasar.io.streaming.read_chunks` | 3.0 |
+| `quasar.io.writers.write_batch` | `quasar/io/writers.py` | `quasar.io.streaming.write_stream` | 3.1 |
+| `quasar.transform.aggregate.rolling_sum` | `quasar/transform/aggregate.py` | `quasar.transform.window.rolling_window_sum` | 3.0 |
+| `quasar.transform.legacy_filters.filter_rows` | `quasar/transform/legacy_filters.py` | `quasar.transform.filters.apply_predicate` | 3.2 |
 
 ## Removal Procedure
 
